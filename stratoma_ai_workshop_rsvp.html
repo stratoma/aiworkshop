@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratoma AI Workshop - RSVP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (Headings) & Open Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        sans: ['Open Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        stratoma: {
+                            primary: '#034EA2',
+                            secondary: '#0D7DC2',
+                            accent: '#00AEEF',
+                            gray: '#808285',
+                            light: '#F5F5F5',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1da851',
+                            light: '#e9fbf0'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'bounce-slow': 'bounce 2.5s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #FFFFFF;
+            background-image: radial-gradient(circle at top right, rgba(0, 174, 239, 0.05), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(3, 78, 162, 0.04), transparent 40%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Subtle custom scrollbar for organizer drawer */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #808285;
+        }
+        /* Hide radio inputs visually while keeping accessibility */
+        .radio-card input:checked + div {
+            border-color: #034EA2;
+            background-color: #f0f7ff;
+            box-shadow: 0 0 0 1px #034EA2;
+        }
+        .radio-card-no input:checked + div {
+            border-color: #808285;
+            background-color: #F5F5F5;
+            box-shadow: 0 0 0 1px #808285;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#00AEEF]/20 selection:text-[#034EA2]">
+
+    <!-- Top Right Organizer Settings Trigger -->
+    <button 
+        id="openDrawerBtn"
+        aria-label="Organizer Settings"
+        title="Organizer Settings & Guest List"
+        class="fixed top-4 right-4 z-40 p-2.5 rounded-full bg-white border border-slate-200 text-[#808285] hover:text-[#034EA2] hover:border-[#0D7DC2]/40 shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] cursor-pointer">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto px-4 py-10 sm:py-14">
+        
+        <!-- Event Card Wrapper -->
+        <div class="bg-white rounded-3xl shadow-xl shadow-[#034EA2]/5 border border-slate-200/80 overflow-hidden">
+            
+            <!-- Official Brand Logo Bar (Top Left) -->
+            <div class="bg-white px-6 py-4 sm:px-10 border-b border-[#F5F5F5] flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <!-- Inline SVG Stratoma Academy Logo -->
+                    <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Stratoma Academy Logo">
+                        <defs>
+                            <clipPath id="stratomaInnerClip">
+                                <circle cx="50" cy="50" r="36" />
+                            </clipPath>
+                        </defs>
+                        <!-- Open Circular Ring (#034EA2) -->
+                        <path d="M 27.6 77.6 A 38 38 0 1 1 72.4 77.6" stroke="#034EA2" stroke-width="7" stroke-linecap="round" fill="none" />
+                        <!-- Three Ascending Rounded Bars clipped to inner circle contour -->
+                        <g clip-path="url(#stratomaInnerClip)">
+                            <rect x="29" y="54" width="11" height="40" rx="2" fill="#00AEEF" />
+                            <rect x="44.5" y="42" width="11" height="52" rx="2" fill="#0D7DC2" />
+                            <rect x="60" y="29" width="11" height="65" rx="2" fill="#034EA2" />
+                        </g>
+                    </svg>
+                    <div class="leading-tight">
+                        <p class="font-heading font-extrabold text-[#034EA2] text-sm sm:text-base tracking-tight">Stratoma Academy</p>
+                        <p class="text-[11px] font-semibold text-[#808285]">AI Education &amp; Technology Training</p>
+                    </div>
+                </div>
+                <a 
+                    href="https://instagram.com/stratomaacademy" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D7DC2] hover:text-[#034EA2] transition-colors">
+                    <span>@stratomaacademy</span>
+                </a>
+            </div>
+
+            <!-- Clean Blue Gradient Header Banner -->
+            <div class="relative bg-gradient-to-br from-[#034EA2] via-[#0D7DC2] to-[#00AEEF] px-6 py-9 sm:px-10 sm:py-11 text-white overflow-hidden">
+                <div class="relative z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-xs font-semibold tracking-wider uppercase text-white mb-4">
+                        <span id="displayOrg">Stratoma Academy</span> : Live Workshop
+                    </span>
+                    <h1 id="displayTitle" class="font-heading text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2">
+                        Stratoma AI Workshop
+                    </h1>
+                    <p id="displaySubtitle" class="text-white/95 font-semibold text-base sm:text-lg mb-4">
+                        Where We Are With AI: Tools, Skills &amp; Real-World Builds
+                    </p>
+                    <p id="displayDescription" class="text-white/90 text-sm sm:text-base leading-relaxed max-w-xl mb-6">
+                        Join Thierry Louis for a practical session on the current state of AI, the exact tools I use daily, and how I leverage AI skills to build real solutions for my family and businesses.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium text-white/95">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            <span id="displayDateTime">Saturday, January 16, 2027 | 10:00 AM - 12:30 PM EST</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span id="displayLocation">Virtual / Live Workshop (Link in WhatsApp Group)</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agenda / What You'll Learn Bar -->
+            <div class="bg-[#F5F5F5] border-b border-slate-200/70 px-6 py-5 sm:px-10">
+                <p class="font-heading text-[11px] font-bold uppercase tracking-wider text-[#808285] mb-3">What You'll Learn</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                        <div class="p-1.5 rounded-lg bg-[#034EA2]/10 text-[#034EA2] shrink-0">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading text-xs font-bold text-[#034EA2]">Where We Are With AI</p>
+                            <p class="text-[11px] text-[#808285] mt-0.5 leading-snug">A clear look at the current state of AI and what it can actually do right now.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                        <div class="p-1.5 rounded-lg bg-[#0D7DC2]/10 text-[#0D7DC2] shrink-0">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading text-xs font-bold text-[#034EA2]">The Tools I Use</p>
+                            <p class="text-[11px] text-[#808285] mt-0.5 leading-snug">A practical walkthrough of the exact AI tools and workflows powering everyday tasks.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                        <div class="p-1.5 rounded-lg bg-[#00AEEF]/15 text-[#0D7DC2] shrink-0">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading text-xs font-bold text-[#034EA2]">Building for Family &amp; Business</p>
+                            <p class="text-[11px] text-[#808285] mt-0.5 leading-snug">Real-world examples of leveraging AI skills to create solutions for family life and businesses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Content Body -->
+            <div class="p-6 sm:p-10 bg-white">
+                
+                <!-- VIEW 1: RSVP FORM -->
+                <div id="rsvpFormView" class="transition-all duration-300">
+                    <div class="mb-6">
+                        <h2 class="font-heading text-xl font-bold text-[#034EA2]">Reserve your spot</h2>
+                        <p class="text-sm text-[#808285] mt-1">Guests who RSVP "Yes" will get instant access to our workshop WhatsApp group for updates and the live link.</p>
+                    </div>
+
+                    <!-- Inline Error Banner (No alert()) -->
+                    <div id="formError" class="hidden mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-start gap-2.5">
+                        <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                        <span id="formErrorText">Please fill in all required fields.</span>
+                    </div>
+
+                    <form id="rsvpForm" novalidate class="space-y-5">
+                        <!-- Attendance Toggle Cards -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">
+                                Will you be joining the workshop? <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="radio-card cursor-pointer">
+                                    <input type="radio" name="attendance" value="yes" class="sr-only" checked>
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 transition-all duration-200 flex items-center gap-3 hover:border-[#0D7DC2]/60">
+                                        <span class="text-2xl" aria-hidden="true">✅</span>
+                                        <div>
+                                            <p class="font-heading font-bold text-[#034EA2] text-sm">Yes, I'll be there!</p>
+                                            <p class="text-xs text-[#808285]">Unlock WhatsApp group access</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="radio-card-no cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" class="sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 transition-all duration-200 flex items-center gap-3 hover:border-[#808285]/60">
+                                        <span class="text-2xl" aria-hidden="true">👋</span>
+                                        <div>
+                                            <p class="font-heading font-bold text-slate-700 text-sm">Sorry, can't make it</p>
+                                            <p class="text-xs text-[#808285]">Catch the next session</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Full Name <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="user" class="w-4 h-4 text-[#808285] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="fullName"
+                                    placeholder="e.g., Jordan Lee" 
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-[#F5F5F5]/60 text-slate-900 placeholder:text-[#808285]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] focus:border-[#0D7DC2] transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="contactInfo" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Email Address <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="w-4 h-4 text-[#808285] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input 
+                                    type="email" 
+                                    id="contactInfo" 
+                                    name="contactInfo"
+                                    placeholder="e.g., jordan@example.com" 
+                                    required
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-[#F5F5F5]/60 text-slate-900 placeholder:text-[#808285]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] focus:border-[#0D7DC2] transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Conditional Fields when Attending -->
+                        <div id="guestCountWrapper" class="grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-300">
+                            <div>
+                                <label for="guestCount" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                    Seats / Guests
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="users" class="w-4 h-4 text-[#808285] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <select 
+                                        id="guestCount" 
+                                        name="guestCount"
+                                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-[#F5F5F5]/60 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] focus:border-[#0D7DC2] transition-all text-sm appearance-none cursor-pointer">
+                                        <option value="1">1 seat (Just me)</option>
+                                        <option value="2">2 seats</option>
+                                        <option value="3">3 seats</option>
+                                        <option value="4">4 seats</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-[#808285] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="experienceLevel" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                    AI Experience Level
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#808285] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <select 
+                                        id="experienceLevel" 
+                                        name="experienceLevel"
+                                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-[#F5F5F5]/60 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] focus:border-[#0D7DC2] transition-all text-sm appearance-none cursor-pointer">
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate" selected>Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-[#808285] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optional Note / Question for Workshop -->
+                        <div>
+                            <label for="note" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                What would you like to learn or build? <span class="text-[#808285] font-normal">(Optional)</span>
+                            </label>
+                            <textarea 
+                                id="note" 
+                                name="note" 
+                                rows="2"
+                                placeholder="Share an AI question, project idea, or topic you want covered..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F5F5F5]/60 text-slate-900 placeholder:text-[#808285]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D7DC2] focus:border-[#0D7DC2] transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#034EA2] to-[#0D7DC2] hover:from-[#023f85] hover:to-[#0a6ca8] text-white font-heading font-bold text-sm shadow-md shadow-[#034EA2]/20 hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0D7DC2] cursor-pointer">
+                            <span>Confirm RSVP</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- VIEW 2: CONFIRMATION - ATTENDING (WHATSAPP ACCESS) -->
+                <div id="confirmYesView" class="hidden animate-fade-in-up text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#00AEEF]/15 text-[#034EA2] mb-4 animate-bounce-slow">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#034EA2] mb-2">
+                        You're registered, <span id="confirmedGuestName" class="text-[#0D7DC2]">Guest</span>!
+                    </h2>
+                    <p class="text-[#808285] text-sm sm:text-base mb-8">
+                        We saved <span id="confirmedGuestCount" class="font-semibold text-slate-800">1 seat</span> (<span id="confirmedLevel" class="font-semibold text-slate-800">Intermediate</span> level). We look forward to learning with you!
+                    </p>
+
+                    <!-- Exclusive WhatsApp Invite Card -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-green-50/70 border border-emerald-200 rounded-2xl p-6 sm:p-8 text-left shadow-sm mb-6">
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-whatsapp text-white flex items-center justify-center shrink-0 shadow-md shadow-whatsapp/30">
+                                <!-- Inline WhatsApp SVG Icon -->
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-200/70 text-emerald-900 text-[11px] font-bold uppercase tracking-wider mb-1">Unlocked</span>
+                                <h3 class="font-heading text-lg font-bold text-slate-900">Workshop WhatsApp Group</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">Get the live session link, workshop reminders, and practical AI updates directly in the group.</p>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a 
+                                id="whatsappJoinLink"
+                                href="https://chat.whatsapp.com/BXYm64EHn3f5xr9em2neeT" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="flex-1 py-3.5 px-5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold text-sm shadow-md shadow-whatsapp/25 transition-all duration-200 flex items-center justify-center gap-2">
+                                <span>Join WhatsApp Group</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button 
+                                id="copyLinkBtn"
+                                type="button"
+                                class="py-3.5 px-5 rounded-xl bg-white hover:bg-slate-50 border border-emerald-200 text-slate-800 font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="copy" id="copyIcon" class="w-4 h-4 text-emerald-600"></i>
+                                <span id="copyBtnText">Copy Invite Link</span>
+                            </button>
+                        </div>
+
+                        <!-- Friendly Reminder -->
+                        <div class="mt-4 pt-4 border-t border-emerald-200/70 flex items-center gap-2 text-xs text-emerald-800 font-medium">
+                            <i data-lucide="message-circle" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+                            <span>Tip: Introduce yourself when you join and share one AI topic you are curious about.</span>
+                        </div>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        class="resetRsvpBtn text-sm font-semibold text-[#0D7DC2] hover:text-[#034EA2] transition-colors cursor-pointer">
+                        Submit another RSVP
+                    </button>
+                </div>
+
+                <!-- VIEW 3: CONFIRMATION - DECLINED -->
+                <div id="confirmNoView" class="hidden animate-fade-in-up text-center py-4">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F5F5F5] text-[#808285] mb-4">
+                        <i data-lucide="heart" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="font-heading text-2xl font-bold text-[#034EA2] mb-2">
+                        We'll miss you, <span id="declinedGuestName" class="text-[#0D7DC2]">friend</span>!
+                    </h2>
+                    <p class="text-[#808285] text-sm sm:text-base max-w-md mx-auto mb-8">
+                        Thank you for letting us know. We hope to see you at our next Stratoma Academy workshop!
+                    </p>
+                    <button 
+                        type="button" 
+                        class="resetRsvpBtn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F5F5F5] hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Change my RSVP</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Dedicated Cohort Call to Action Section -->
+        <section class="mt-8 bg-gradient-to-br from-[#034EA2] via-[#0D7DC2] to-[#00AEEF] rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-[#034EA2]/15 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div class="max-w-lg">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+                        Upcoming Cohort
+                    </span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold tracking-tight mb-2">
+                        Ready to Build With AI?
+                    </h2>
+                    <p class="text-white/90 text-sm leading-relaxed">
+                        Stratoma Academy has a cohort starting soon for anyone who wants to learn how to build with AI. Join the workshop to see what is possible and get early cohort details in our WhatsApp group.
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    id="scrollToRsvpBtn"
+                    class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#034EA2] hover:bg-[#F5F5F5] font-heading font-bold text-sm shadow-md transition-all duration-200 cursor-pointer">
+                    <span>Save My Workshop Spot</span>
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Branded Stratoma Academy Footer -->
+        <footer class="mt-8 text-center space-y-2 px-2">
+            <p class="font-heading text-sm font-bold text-white">Stratoma Academy</p>
+            <p class="text-xs text-white/95 max-w-md mx-auto leading-relaxed">
+                Empower everyday people and professionals to use AI confidently, effectively, and securely.
+            </p>
+        </footer>
+    </main>
+
+    <!-- ORGANIZER CUSTOMIZATION DRAWER (Slide-over) -->
+    <div id="drawerBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden transition-opacity duration-300 opacity-0"></div>
+    <aside 
+        id="organizerDrawer" 
+        aria-label="Organizer Settings"
+        class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base">Organizer Settings</h2>
+                    <p class="text-xs text-slate-500">Changes save automatically in your browser</p>
+                </div>
+            </div>
+            <button id="closeDrawerBtn" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Tabs -->
+        <div class="px-6 pt-3 border-b border-slate-100 flex gap-6">
+            <button id="tabDetailsBtn" class="pb-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 transition-colors cursor-pointer">
+                Event Details
+            </button>
+            <button id="tabGuestsBtn" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1.5 cursor-pointer">
+                Guest List
+                <span id="guestBadgeCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-slate-100 text-slate-700 font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto p-6">
+            
+            <!-- Tab 1: Edit Event Details -->
+            <form id="settingsForm" class="space-y-4">
+                <div>
+                    <label for="editTitle" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Event Title</label>
+                    <input type="text" id="editTitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="editSubtitle" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Subtitle</label>
+                    <input type="text" id="editSubtitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="editDateTime" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Date & Time</label>
+                    <input type="text" id="editDateTime" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="editLocation" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Location</label>
+                    <input type="text" id="editLocation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="editDescription" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Description</label>
+                    <textarea id="editDescription" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label for="editWhatsappUrl" class="block text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        WhatsApp Group Invite URL
+                    </label>
+                    <input type="url" id="editWhatsappUrl" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <p class="text-[11px] text-slate-500 mt-1">Only revealed to guests who RSVP "Yes".</p>
+                </div>
+
+                <div class="pt-3 flex items-center gap-3">
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+                        Save Changes
+                    </button>
+                    <button type="button" id="resetDefaultsBtn" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-sm transition-colors cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+
+                <!-- Save Toast -->
+                <div id="saveToast" class="hidden p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium text-center">
+                    Settings saved & applied!
+                </div>
+            </form>
+
+            <!-- Tab 2: Guest List -->
+            <div id="guestListPanel" class="hidden space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Submitted RSVPs</p>
+                        <p id="rsvpStatsSummary" class="text-xs text-slate-500">0 attending • 0 declined</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="exportCsvBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>CSV</span>
+                        </button>
+                        <button id="clearRsvpsBtn" class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline cursor-pointer">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="guestListContainer" class="space-y-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Application Script -->
+    <script>
+        // Storage Keys
+        const EVENT_STORAGE_KEY = 'stratoma_rsvp_config_v3';
+        const RSVPS_STORAGE_KEY = 'stratoma_rsvp_guests_v3';
+
+        // Default Event Data for Stratoma Academy AI Workshop
+        const DEFAULT_EVENT = {
+            title: 'Stratoma AI Workshop',
+            subtitle: 'Where We Are With AI: Tools, Skills & Real-World Builds',
+            dateTime: 'Saturday, January 16, 2027 | 10:00 AM - 12:30 PM EST',
+            location: 'Virtual / Live Workshop (Link in WhatsApp Group)',
+            description: 'Join Thierry Louis for a practical session on the current state of AI, the exact tools I use daily, and how I leverage AI skills to build real solutions for my family and businesses.',
+            whatsappUrl: 'https://chat.whatsapp.com/BXYm64EHn3f5xr9em2neeT'
+        };
+
+        // Load State
+        function getEventConfig() {
+            try {
+                const saved = localStorage.getItem(EVENT_STORAGE_KEY);
+                return saved ? { ...DEFAULT_EVENT, ...JSON.parse(saved) } : { ...DEFAULT_EVENT };
+            } catch {
+                return { ...DEFAULT_EVENT };
+            }
+        }
+
+        function saveEventConfig(config) {
+            try {
+                localStorage.setItem(EVENT_STORAGE_KEY, JSON.stringify(config));
+            } catch (err) {
+                // Ignore storage errors in sandboxed iframes
+            }
+        }
+
+        function getRsvps() {
+            try {
+                const saved = localStorage.getItem(RSVPS_STORAGE_KEY);
+                return saved ? JSON.parse(saved) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveRsvps(list) {
+            try {
+                localStorage.setItem(RSVPS_STORAGE_KEY, JSON.stringify(list));
+            } catch (err) {
+                // Ignore storage errors in sandboxed iframes
+            }
+        }
+
+        // Apply Event Config to UI
+        function renderEventDetails() {
+            const config = getEventConfig();
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val;
+            };
+
+            setText('displayTitle', config.title);
+            setText('displaySubtitle', config.subtitle);
+            setText('displayDateTime', config.dateTime);
+            setText('displayLocation', config.location);
+            setText('displayDescription', config.description);
+            const waLink = document.getElementById('whatsappJoinLink');
+            if (waLink) waLink.href = config.whatsappUrl;
+
+            // Sync Drawer Inputs
+            setVal('editTitle', config.title);
+            setVal('editSubtitle', config.subtitle);
+            setVal('editDateTime', config.dateTime);
+            setVal('editLocation', config.location);
+            setVal('editDescription', config.description);
+            setVal('editWhatsappUrl', config.whatsappUrl);
+
+            document.title = `${config.title} - RSVP`;
+        }
+
+        // Render Guest List in Drawer
+        function renderGuestList() {
+            const rsvps = getRsvps();
+            const container = document.getElementById('guestListContainer');
+            const badge = document.getElementById('guestBadgeCount');
+            const stats = document.getElementById('rsvpStatsSummary');
+
+            badge.textContent = rsvps.length;
+
+            const totalAttendingPeople = rsvps
+                .filter(r => r.attendance === 'yes')
+                .reduce((sum, r) => sum + Number(r.guests || 1), 0);
+            const declinedCount = rsvps.filter(r => r.attendance === 'no').length;
+
+            stats.textContent = `${totalAttendingPeople} attending • ${declinedCount} declined`;
+
+            if (rsvps.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 border-2 border-dashed border-slate-200 rounded-2xl">
+                        <p class="text-sm font-medium text-slate-500">No RSVPs yet</p>
+                        <p class="text-xs text-slate-400 mt-1">Test the form to see responses appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = rsvps.map(item => `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="font-semibold text-sm text-slate-900">${escapeHtml(item.name)}</p>
+                            <p class="text-xs text-slate-500">${escapeHtml(item.contact)}</p>
+                            ${item.attendance === 'yes' && item.level ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-semibold">${escapeHtml(item.level)}</span>` : ''}
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${
+                            item.attendance === 'yes' 
+                                ? 'bg-emerald-100 text-emerald-700' 
+                                : 'bg-slate-200 text-slate-600'
+                        }">
+                            ${item.attendance === 'yes' ? `Yes (${item.guests})` : 'No'}
+                        </span>
+                    </div>
+                    ${item.note ? `<p class="mt-2 text-xs text-slate-600 italic bg-white p-2 rounded-lg border border-slate-100">"${escapeHtml(item.note)}"</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+            renderEventDetails();
+            renderGuestList();
+
+            // Attendance radio toggle -> show/hide guest count dropdown
+            const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+            const guestCountWrapper = document.getElementById('guestCountWrapper');
+            attendanceRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'yes') {
+                        guestCountWrapper.classList.remove('hidden');
+                    } else {
+                        guestCountWrapper.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Handle RSVP Form Submission
+            const rsvpForm = document.getElementById('rsvpForm');
+            const formError = document.getElementById('formError');
+            const formErrorText = document.getElementById('formErrorText');
+            const rsvpFormView = document.getElementById('rsvpFormView');
+            const confirmYesView = document.getElementById('confirmYesView');
+            const confirmNoView = document.getElementById('confirmNoView');
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formError.classList.add('hidden');
+
+                const name = document.getElementById('fullName').value.trim();
+                const contact = document.getElementById('contactInfo').value.trim();
+                const checkedRadio = document.querySelector('input[name="attendance"]:checked');
+                const attendance = checkedRadio ? checkedRadio.value : 'yes';
+                const guests = attendance === 'yes' ? document.getElementById('guestCount').value : 0;
+                const level = attendance === 'yes' ? document.getElementById('experienceLevel').value : '';
+                const note = document.getElementById('note').value.trim();
+
+                if (!name) {
+                    formErrorText.textContent = 'Please enter your full name.';
+                    formError.classList.remove('hidden');
+                    document.getElementById('fullName').focus();
+                    return;
+                }
+                if (!contact || !contact.includes('@')) {
+                    formErrorText.textContent = 'Please enter a valid email address.';
+                    formError.classList.remove('hidden');
+                    document.getElementById('contactInfo').focus();
+                    return;
+                }
+
+                // Save RSVP to localStorage safely
+                const newRsvp = {
+                    id: Date.now(),
+                    name,
+                    contact,
+                    attendance,
+                    guests,
+                    level,
+                    note,
+                    timestamp: new Date().toISOString()
+                };
+                const existing = getRsvps();
+                existing.unshift(newRsvp);
+                saveRsvps(existing);
+                renderGuestList();
+
+                // Switch view reliably
+                rsvpFormView.classList.add('hidden');
+                rsvpFormView.style.display = 'none';
+
+                if (attendance === 'yes') {
+                    document.getElementById('confirmedGuestName').textContent = name.split(' ')[0];
+                    document.getElementById('confirmedGuestCount').textContent = `${guests} seat${Number(guests) > 1 ? 's' : ''}`;
+                    document.getElementById('confirmedLevel').textContent = level;
+                    confirmNoView.classList.add('hidden');
+                    confirmNoView.style.display = 'none';
+                    confirmYesView.classList.remove('hidden');
+                    confirmYesView.style.display = 'block';
+                    if (window.lucide && typeof lucide.createIcons === 'function') {
+                        lucide.createIcons();
+                    }
+                    confirmYesView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    document.getElementById('declinedGuestName').textContent = name.split(' ')[0];
+                    confirmYesView.classList.add('hidden');
+                    confirmYesView.style.display = 'none';
+                    confirmNoView.classList.remove('hidden');
+                    confirmNoView.style.display = 'block';
+                    if (window.lucide && typeof lucide.createIcons === 'function') {
+                        lucide.createIcons();
+                    }
+                    confirmNoView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            // Reset RSVP button(s)
+            document.querySelectorAll('.resetRsvpBtn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    rsvpForm.reset();
+                    guestCountWrapper.classList.remove('hidden');
+                    formError.classList.add('hidden');
+                    confirmYesView.classList.add('hidden');
+                    confirmYesView.style.display = 'none';
+                    confirmNoView.classList.add('hidden');
+                    confirmNoView.style.display = 'none';
+                    rsvpFormView.classList.remove('hidden');
+                    rsvpFormView.style.display = 'block';
+                });
+            });
+
+            // Smooth scroll from Cohort CTA back to RSVP form
+            const scrollToRsvpBtn = document.getElementById('scrollToRsvpBtn');
+            if (scrollToRsvpBtn) {
+                scrollToRsvpBtn.addEventListener('click', () => {
+                    const target = !rsvpFormView.classList.contains('hidden') ? rsvpFormView : document.querySelector('main');
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (!rsvpFormView.classList.contains('hidden')) {
+                        setTimeout(() => document.getElementById('fullName').focus(), 450);
+                    }
+                });
+            }
+
+            // Copy WhatsApp Invite Link (uses document.execCommand for iframe compatibility)
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            if (copyLinkBtn) {
+                copyLinkBtn.addEventListener('click', () => {
+                    const url = getEventConfig().whatsappUrl;
+                    const tempInput = document.createElement('input');
+                    tempInput.value = url;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        if (copyBtnText) copyBtnText.textContent = 'Copied!';
+                        setTimeout(() => {
+                            if (copyBtnText) copyBtnText.textContent = 'Copy Invite Link';
+                        }, 2000);
+                    } catch (err) {
+                        if (copyBtnText) copyBtnText.textContent = 'Copy failed';
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            // Organizer Drawer Logic
+            const openDrawerBtn = document.getElementById('openDrawerBtn');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const drawerBackdrop = document.getElementById('drawerBackdrop');
+            const organizerDrawer = document.getElementById('organizerDrawer');
+
+            function openDrawer() {
+                drawerBackdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    drawerBackdrop.classList.remove('opacity-0');
+                    organizerDrawer.classList.remove('translate-x-full');
+                }, 10);
+            }
+
+            function closeDrawer() {
+                drawerBackdrop.classList.add('opacity-0');
+                organizerDrawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    drawerBackdrop.classList.add('hidden');
+                }, 300);
+            }
+
+            openDrawerBtn.addEventListener('click', openDrawer);
+            closeDrawerBtn.addEventListener('click', closeDrawer);
+            drawerBackdrop.addEventListener('click', closeDrawer);
+
+            // Drawer Tabs
+            const tabDetailsBtn = document.getElementById('tabDetailsBtn');
+            const tabGuestsBtn = document.getElementById('tabGuestsBtn');
+            const settingsForm = document.getElementById('settingsForm');
+            const guestListPanel = document.getElementById('guestListPanel');
+
+            tabDetailsBtn.addEventListener('click', () => {
+                tabDetailsBtn.classList.add('border-indigo-600', 'text-indigo-600');
+                tabDetailsBtn.classList.remove('border-transparent', 'text-slate-500');
+                tabGuestsBtn.classList.remove('border-indigo-600', 'text-indigo-600');
+                tabGuestsBtn.classList.add('border-transparent', 'text-slate-500');
+                settingsForm.classList.remove('hidden');
+                guestListPanel.classList.add('hidden');
+            });
+
+            tabGuestsBtn.addEventListener('click', () => {
+                tabGuestsBtn.classList.add('border-indigo-600', 'text-indigo-600');
+                tabGuestsBtn.classList.remove('border-transparent', 'text-slate-500');
+                tabDetailsBtn.classList.remove('border-indigo-600', 'text-indigo-600');
+                tabDetailsBtn.classList.add('border-transparent', 'text-slate-500');
+                guestListPanel.classList.remove('hidden');
+                settingsForm.classList.add('hidden');
+                renderGuestList();
+            });
+
+            // Save Event Settings
+            const saveToast = document.getElementById('saveToast');
+            settingsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const updated = {
+                    title: document.getElementById('editTitle').value.trim() || DEFAULT_EVENT.title,
+                    subtitle: document.getElementById('editSubtitle').value.trim() || DEFAULT_EVENT.subtitle,
+                    dateTime: document.getElementById('editDateTime').value.trim() || DEFAULT_EVENT.dateTime,
+                    location: document.getElementById('editLocation').value.trim() || DEFAULT_EVENT.location,
+                    description: document.getElementById('editDescription').value.trim() || DEFAULT_EVENT.description,
+                    whatsappUrl: document.getElementById('editWhatsappUrl').value.trim() || DEFAULT_EVENT.whatsappUrl
+                };
+                saveEventConfig(updated);
+                renderEventDetails();
+                saveToast.classList.remove('hidden');
+                setTimeout(() => saveToast.classList.add('hidden'), 2000);
+            });
+
+            // Reset Defaults
+            document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+                saveEventConfig(DEFAULT_EVENT);
+                renderEventDetails();
+                saveToast.textContent = 'Reset to default event!';
+                saveToast.classList.remove('hidden');
+                setTimeout(() => {
+                    saveToast.classList.add('hidden');
+                    saveToast.textContent = 'Settings saved & applied!';
+                }, 2000);
+            });
+
+            // Clear Guest List
+            document.getElementById('clearRsvpsBtn').addEventListener('click', () => {
+                saveRsvps([]);
+                renderGuestList();
+            });
+
+            // Export RSVPs to CSV
+            document.getElementById('exportCsvBtn').addEventListener('click', () => {
+                const rsvps = getRsvps();
+                if (rsvps.length === 0) return;
+
+                const headers = ['Name', 'Email', 'Attendance', 'Seats', 'AI Experience Level', 'Question/Note', 'Timestamp'];
+                const csvRows = [headers.join(',')];
+
+                rsvps.forEach(r => {
+                    const row = [
+                        r.name,
+                        r.contact,
+                        r.attendance,
+                        r.guests,
+                        r.level || '',
+                        r.note || '',
+                        r.timestamp
+                    ].map(val => `"${String(val).replace(/"/g, '""')}"`);
+                    csvRows.push(row.join(','));
+                });
+
+                const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.setAttribute('href', url);
+                link.setAttribute('download', 'stratoma-ai-workshop-rsvps.csv');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>
